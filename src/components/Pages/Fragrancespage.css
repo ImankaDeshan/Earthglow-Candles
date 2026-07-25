@@ -1,0 +1,82 @@
+.fragrances-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 64px 100px;
+    margin-top: 80px;
+
+}
+
+.fragrances-page__banner {
+    padding: 20px 0 40px;
+    max-width: 680px;
+}
+
+.fragrances-page__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    padding: 0;
+    margin-bottom: 18px;
+}
+
+.fragrances-page__back:hover {
+    color: var(--brand-brown);
+}
+
+.fragrances-page__eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+    margin: 0 0 6px;
+}
+
+.fragrances-page__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--ink);
+    margin: 0 0 14px;
+}
+
+.fragrances-page__subtitle {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin: 0;
+}
+
+.fragrances-page__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+@media (max-width: 900px) {
+    .fragrances-page {
+        padding: 20px 32px 80px;
+    }
+
+    .fragrances-page__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fragrances-page__title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fragrances-page {
+        padding: 16px 20px 60px;
+    }
+}

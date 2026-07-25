@@ -1,0 +1,16 @@
+export function getPageTitle(pathname) {
+    if (pathname === '/admin' || pathname === '/admin/') return 'Dashboard'
+    if (pathname.startsWith('/admin/catalog/products')) return 'Products'
+    if (pathname.startsWith('/admin/catalog/categories')) return 'Categories'
+    if (pathname.startsWith('/admin/catalog/fragrances')) return 'Fragrances'
+    if (pathname.startsWith('/admin/catalog/colors')) return 'Product Colors'
+    if (pathname.startsWith('/admin/inventory/stock')) return 'Stock Management'
+    if (pathname.startsWith('/admin/orders')) return 'Order Management'
+    if (pathname.startsWith('/admin/customer-service/inquiries')) return 'Inquiry Management'
+    if (pathname.startsWith('/admin/marketing/offers')) return 'Offers Management'
+    if (pathname.startsWith('/admin/marketing/homepage-content')) return 'Homepage Content'
+    if (pathname.startsWith('/admin/customers/members')) return 'Member Details'
+    if (pathname.startsWith('/admin/analytics')) return 'Analytics'
+    if (pathname.startsWith('/admin/settings')) return 'Settings'
+    return 'Admin Panel'
+}

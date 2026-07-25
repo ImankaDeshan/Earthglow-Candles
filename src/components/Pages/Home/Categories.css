@@ -1,0 +1,483 @@
+.categories-page {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 64px 100px;
+    overflow: visible;
+    scroll-margin-top: 100px;
+}
+
+
+/* ---------- soft blurred color blobs behind the glass cards ---------- */
+.categories-page__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(20px);
+    z-index: 0;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.categories-page__blob--amber {
+    width: 380px;
+    height: 380px;
+    top: 60px;
+    left: 4%;
+    background: radial-gradient(circle, #f2c98a 0%, transparent 70%);
+}
+
+.categories-page__blob--sage {
+    width: 320px;
+    height: 320px;
+    top: 120px;
+    right: 8%;
+    background: radial-gradient(circle, #b9c7a3 0%, transparent 70%);
+}
+
+.categories-page__blob--terracotta {
+    width: 300px;
+    height: 300px;
+    bottom: 40px;
+    left: 30%;
+    background: radial-gradient(circle, #d99a76 0%, transparent 70%);
+}
+
+/* ---------- banner ---------- */
+.categories-page__banner {
+    position: relative;
+    z-index: 1;
+    padding: 20px 0 40px;
+    max-width: 640px;
+}
+
+.categories-page__eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+    margin: 0 0 6px;
+}
+
+.categories-page__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    color: var(--ink);
+    margin: 0 0 14px;
+}
+
+.categories-page__subtitle {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin: 0;
+}
+
+/* ---------- shared glass effect ---------- */
+.glass-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(44, 32, 21, 0.1);
+    overflow: hidden;
+}
+
+/* ---------- bento grid ---------- */
+.categories-page__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 22px;
+}
+
+.categories-page__card {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Pot Candles — large feature card, left column, spans both rows */
+.categories-page__card--pot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+
+}
+
+.image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.categories-page__pot-svg {
+
+    display: block;
+    width: 80%;
+    max-width: 280px;
+    height: auto;
+    object-fit: contain;
+
+}
+
+.categories-page__card-glow {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 144, 47, 0.25), transparent 70%);
+}
+
+/* Jar Candles — compact chip card, top right */
+.categories-page__card--jar {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 130px;
+}
+
+.jar-content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    max-height: 100px;
+}
+
+.categories-page__jar-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+}
+
+.jar-image {
+    max-width: 80px;
+}
+
+/* Mold Candles — dark image-forward card, right column row 2 */
+.categories-page__card--mold {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+    min-height: 190px;
+    justify-content: flex-end;
+    background: #2c2015;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.mold-candle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.categories-page__card-body--overlay {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    background: linear-gradient(180deg, transparent 0%, rgba(20, 14, 8, 0.75) 100%);
+}
+
+
+
+
+/* Birthday Gifts — wide banner card, bottom row spanning both columns */
+.categories-page__card--gift {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.categories-page__gift-icon {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gift-image {
+
+    width: 100%;
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    object-fit: cover;
+}
+
+.categories-page__gift-text {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ---------- shared text / badge / cta styles ---------- */
+.categories-page__badge {
+    display: inline-block;
+    background: rgba(224, 144, 47, 0.16);
+    color: var(--accent-amber-dark);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    padding: 5px 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.categories-page__badge--dark {
+    background: rgba(44, 32, 21, 0.08);
+    color: var(--brand-brown);
+}
+
+.categories-page__card-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--ink);
+    margin: 0 0 8px;
+}
+
+.categories-page__card-title--sm {
+    font-size: 17px;
+    margin: 0 0 4px;
+}
+
+.categories-page__card-title--light {
+    color: #fff;
+}
+
+.categories-page__card-text {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 16px;
+    max-width: 340px;
+}
+
+
+.categories-page__card-text--sm {
+    font-size: 12.5px;
+    margin: 0;
+}
+
+.categories-page__card-text--light {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+.categories-page__card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: var(--accent-amber);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13.5px;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    box-shadow: 0 8px 18px rgba(224, 144, 47, 0.3);
+}
+
+.categories-page__card-cta:hover {
+    background: var(--accent-amber-dark);
+}
+
+.categories-page__card-cta--outline {
+    background: rgb(255, 255, 255, 0.5);
+    color: var(--brand-brown);
+    border: 1.5px solid var(--brand-brown);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.categories-page__card-cta--outline:hover {
+    background: var(--brand-brown);
+    color: #fff;
+}
+
+.categories-page__arrow-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.categories-page__arrow-btn--light {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    backdrop-filter: blur(6px);
+}
+
+@media (max-width: 1024px) {
+    .categories-page {
+        padding: 20px 32px 80px;
+    }
+
+    .categories-page__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .categories-page__title {
+        font-size: 32px;
+    }
+
+    .categories-page__card--pot {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 380px;
+        height: auto;
+
+    }
+
+    .image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .categories-page__pot-svg {
+
+        display: block;
+        width: 80%;
+        max-width: 280px;
+        height: auto;
+        object-fit: contain;
+
+    }
+}
+
+@media (max-width: 720px) {
+    .categories-page__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-page__card--pot,
+    .categories-page__card--jar,
+    .categories-page__card--mold,
+    .categories-page__card--gift {
+        grid-column: 1;
+    }
+
+    .categories-page__card--pot {
+        grid-row: auto;
+        min-height: 320px;
+    }
+
+    .categories-page__card--jar {
+        grid-row: auto;
+    }
+
+    .categories-page__card--mold {
+        grid-row: auto;
+    }
+
+    .categories-page__card--gift {
+        grid-row: auto;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .categories-page__card--pot {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 380px;
+        height: auto;
+
+    }
+
+    .image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .categories-page__pot-svg {
+
+
+        top: 16px;
+        right: 16px;
+        width: 80%;
+        height: auto;
+        opacity: 0.95;
+
+    }
+}
+
+
+@media (max-width: 480px) {
+    .categories-page {
+        padding: 16px 20px 60px;
+    }
+
+    .categories-page__card--pot {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 380px;
+        height: auto;
+
+    }
+
+    .image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .categories-page__pot-svg {
+
+
+        top: 16px;
+        right: 16px;
+        width: 80%;
+        height: auto;
+        opacity: 0.95;
+
+    }
+
+
+}

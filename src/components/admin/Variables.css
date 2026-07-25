@@ -1,0 +1,68 @@
+/*
+  Earthglow Admin — design tokens.
+  A dark-luxury variant of the public site's palette: same amber accent and
+  warm neutrals, rebuilt on charcoal/espresso surfaces instead of plaster.
+*/
+
+:root {
+    /* surfaces */
+    --admin-bg: #14100c;
+    /* app background, near-black espresso */
+    --admin-surface: #1c1712;
+    /* cards, panels */
+    --admin-surface-raised: #241d16;
+    /* modals, dropdowns, hovered rows */
+    --admin-sidebar-bg: #17120d;
+    --admin-border: #2e261c;
+    --admin-border-soft: #241d16;
+
+    /* text */
+    --admin-text: #f1ede6;
+    /* primary text, same "linen" family as public site */
+    --admin-text-soft: #b8ac9b;
+    /* secondary text */
+    --admin-text-muted: #7c7264;
+
+    /* brand accent — same amber as the public site */
+    --admin-accent: #e0902f;
+    --admin-accent-dark: #c97b1f;
+    --admin-accent-soft: rgba(224, 144, 47, 0.14);
+
+    /* status colors */
+    --admin-success: #4caf6e;
+    --admin-success-soft: rgba(76, 175, 110, 0.14);
+    --admin-warning: #e0902f;
+    --admin-warning-soft: rgba(224, 144, 47, 0.14);
+    --admin-danger: #d95d5d;
+    --admin-danger-soft: rgba(217, 93, 93, 0.14);
+    --admin-info: #5c8fa8;
+    --admin-info-soft: rgba(92, 143, 168, 0.14);
+
+    /* status badge palette (orders / inquiries) */
+    --status-pending: #e0902f;
+    --status-confirmed: #5c8fa8;
+    --status-processing: #8b7fae;
+    --status-delivered: #4caf6e;
+    --status-cancelled: #d95d5d;
+    --status-new: #5c8fa8;
+    --status-in-progress: #e0902f;
+    --status-replied: #4caf6e;
+    --status-closed: #7c7264;
+
+    /* typography */
+    --admin-font-display: 'Playfair Display', serif;
+    --admin-font-body: 'Poppins', sans-serif;
+
+    /* layout */
+    --admin-sidebar-width: 272px;
+    --admin-sidebar-width-collapsed: 84px;
+    --admin-topbar-height: 72px;
+    --admin-radius-sm: 8px;
+    --admin-radius-md: 14px;
+    --admin-radius-lg: 20px;
+
+    /* shadow */
+    --admin-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --admin-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --admin-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+}

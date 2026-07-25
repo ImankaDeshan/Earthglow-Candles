@@ -1,0 +1,217 @@
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    background: var(--admin-sidebar-bg);
+    border-right: 1px solid var(--admin-border);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.admin-sidebar--desktop {
+    width: var(--admin-sidebar-width);
+    flex-shrink: 0;
+    transition: width 0.2s ease;
+}
+
+.admin-sidebar--collapsed {
+    width: var(--admin-sidebar-width-collapsed);
+}
+
+.admin-sidebar--mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 60;
+    box-shadow: var(--admin-shadow-lg);
+}
+
+.admin-sidebar__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 55;
+}
+
+/* ---------- brand ---------- */
+.admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 20px;
+    border-bottom: 1px solid var(--admin-border);
+    position: relative;
+}
+
+.admin-sidebar__brand-mark {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--admin-accent);
+    color: #14100c;
+    font-family: var(--admin-font-display);
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-sidebar__brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-sidebar__brand-name {
+    font-family: var(--admin-font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--admin-text);
+    white-space: nowrap;
+}
+
+.admin-sidebar__brand-sub {
+    font-size: 11px;
+    color: var(--admin-text-muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.admin-sidebar__mobile-close {
+    display: none;
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--admin-text-soft);
+}
+
+/* ---------- nav ---------- */
+.admin-sidebar__nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.admin-sidebar__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--admin-text-soft);
+    font-family: var(--admin-font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 11px 12px;
+    border-radius: var(--admin-radius-sm);
+    text-align: left;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar__item:hover {
+    background: var(--admin-surface-raised);
+    color: var(--admin-text);
+}
+
+.admin-sidebar__item--active {
+    background: var(--admin-accent-soft);
+    color: var(--admin-accent);
+}
+
+.admin-sidebar__icon {
+    flex-shrink: 0;
+}
+
+.admin-sidebar__label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-sidebar__group-toggle {
+    cursor: pointer;
+}
+
+.admin-sidebar__chevron {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.admin-sidebar__chevron--open {
+    transform: rotate(180deg);
+}
+
+.admin-sidebar__submenu {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    gap: 1px;
+}
+
+.admin-sidebar__subitem {
+    padding: 9px 12px;
+    border-radius: var(--admin-radius-sm);
+    font-size: 13px;
+    color: var(--admin-text-muted);
+    border-left: 2px solid transparent;
+}
+
+.admin-sidebar__subitem:hover {
+    color: var(--admin-text);
+    background: var(--admin-surface-raised);
+}
+
+.admin-sidebar__subitem--active {
+    color: var(--admin-accent);
+    border-left-color: var(--admin-accent);
+    background: var(--admin-accent-soft);
+}
+
+/* ---------- collapse button ---------- */
+.admin-sidebar__collapse-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px;
+    padding: 10px;
+    background: none;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    color: var(--admin-text-muted);
+    font-size: 12.5px;
+}
+
+.admin-sidebar__collapse-btn:hover {
+    color: var(--admin-text);
+    border-color: var(--admin-accent);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+    .admin-sidebar--desktop {
+        display: none;
+    }
+
+    .admin-sidebar__mobile-close {
+        display: flex;
+    }
+}
+
+@media (min-width: 1025px) {
+
+    .admin-sidebar--mobile,
+    .admin-sidebar__overlay {
+        display: none;
+    }
+}

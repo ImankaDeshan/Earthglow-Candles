@@ -1,0 +1,45 @@
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 8px 4px 0;
+}
+
+.bar-chart__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    min-width: 0;
+}
+
+.bar-chart__value {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--admin-text-soft);
+    margin-bottom: 6px;
+}
+
+.bar-chart__track {
+    flex: 1;
+    width: 100%;
+    max-width: 34px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--admin-surface-raised);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bar-chart__bar {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+}
+
+.bar-chart__label {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--admin-text-muted);
+    white-space: nowrap;
+}

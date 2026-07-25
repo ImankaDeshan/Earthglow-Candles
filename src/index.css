@@ -1,0 +1,82 @@
+:root {
+  --bg-plaster: #f1ede6;
+  --bg-plaster-speck: #e6e0d5;
+  --ink: #201c18;
+  --ink-soft: #4a4540;
+  --brand-brown: #2c2015;
+  --accent-amber: #e0902f;
+  --accent-amber-dark: #c97b1f;
+  --whatsapp-green: #22bb4b;
+  --cork: #c99a5b;
+  --jar-dark: #2f3327;
+  --linen: #efe6d6;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-logo: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg-plaster);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* Scroll Reveal Animations */
+.scroll-reveal {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal--fade-up {
+  transform: translateY(30px);
+}
+
+.scroll-reveal--fade-down {
+  transform: translateY(-30px);
+}
+
+.scroll-reveal--fade-left {
+  transform: translateX(30px);
+}
+
+.scroll-reveal--fade-right {
+  transform: translateX(-30px);
+}
+
+.scroll-reveal--scale {
+  transform: scale(0.95);
+}
+
+
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}

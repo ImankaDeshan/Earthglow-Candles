@@ -1,0 +1,52 @@
+/* Base .status-badge layout rules live in styles/global.css. This file
+   only maps each known status slug to a color, reading from the shared
+   --status-* tokens in variables.css. */
+
+.status-badge--pending,
+.status-badge--low-stock {
+    background: var(--status-pending, var(--admin-warning));
+    color: #fff;
+}
+
+.status-badge--confirmed,
+.status-badge--new {
+    background: var(--status-confirmed, var(--admin-info));
+    color: #fff;
+}
+
+.status-badge--processing,
+.status-badge--in-progress {
+    background: var(--status-processing, var(--admin-accent));
+    color: #fff;
+}
+
+.status-badge--delivered,
+.status-badge--completed,
+.status-badge--replied,
+.status-badge--in-stock {
+    background: var(--status-delivered, var(--admin-success));
+    color: #fff;
+}
+
+.status-badge--cancelled,
+.status-badge--out-of-stock {
+    background: var(--status-cancelled, var(--admin-danger));
+    color: #fff;
+}
+
+.status-badge--closed,
+.status-badge--inactive,
+.status-badge--draft {
+    background: var(--admin-border);
+    color: var(--admin-text-soft);
+}
+
+.status-badge--active {
+    background: var(--admin-success-soft);
+    color: var(--admin-success);
+}
+
+/* status badges use a solid fill, so hide the shared dot from global.css */
+.status-badge::before {
+    display: none;
+}

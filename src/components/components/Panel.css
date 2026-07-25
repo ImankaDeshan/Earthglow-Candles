@@ -1,0 +1,30 @@
+.panel {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.panel__title {
+    font-family: var(--admin-font-display);
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--admin-text);
+    margin: 0;
+}
+
+.panel__body {
+    flex: 1;
+    min-width: 0;
+}

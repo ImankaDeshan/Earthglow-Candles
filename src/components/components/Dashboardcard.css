@@ -1,0 +1,89 @@
+.dashboard-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-md);
+    padding: 18px;
+    font-family: var(--font-body);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dashboard-card:hover {
+    border-color: var(--admin-accent);
+    box-shadow: var(--admin-shadow-sm);
+}
+
+.dashboard-card__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-card__icon--accent {
+    background: var(--admin-accent-soft);
+    color: var(--admin-accent);
+}
+
+.dashboard-card__icon--success {
+    background: var(--admin-success-soft);
+    color: var(--admin-success);
+}
+
+.dashboard-card__icon--danger {
+    background: var(--admin-danger-soft);
+    color: var(--admin-danger);
+}
+
+.dashboard-card__icon--info {
+    background: var(--admin-info-soft);
+    color: var(--admin-info);
+}
+
+.dashboard-card__icon--warning {
+    background: var(--admin-warning-soft);
+    color: var(--admin-warning);
+}
+
+.dashboard-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.dashboard-card__label {
+    font-size: 12px;
+    color: var(--admin-text-muted);
+    white-space: nowrap;
+}
+
+.dashboard-card__value {
+    font-family: var(--admin-font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--admin-text);
+}
+
+.dashboard-card__trend {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.dashboard-card__trend--up {
+    color: var(--admin-success);
+}
+
+.dashboard-card__trend--down {
+    color: var(--admin-danger);
+}
+
+.dashboard-card__trend--neutral {
+    color: var(--admin-text-muted);
+}
