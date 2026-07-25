@@ -28,7 +28,7 @@
     max-width: 980px;
     width: 100%;
     max-height: 90vh;
-    overflow-y: auto;
+    overflow: hidden;
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     box-shadow: 0 30px 60px rgba(20, 14, 8, 0.35);
@@ -311,6 +311,16 @@
     box-shadow: 0 0 0 2px var(--bg-plaster, #f1ede6), 0 0 0 3.5px var(--accent-amber);
 }
 
+.product-modal__color-warning {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    line-height: 1.4;
+    font-style: italic;
+    opacity: 0.85;
+}
+
 /* glass size */
 .product-modal__sizes {
     display: grid;
@@ -401,11 +411,91 @@
     background: var(--accent-amber-dark);
 }
 
+.product-modal__whatsapp-order-btn {
+    background: linear-gradient(135deg, #15a840, #22bb4b);
+    box-shadow: 0 8px 20px rgba(34, 187, 75, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-modal__whatsapp-order-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: 0.75s;
+    opacity: 0;
+}
+
+.product-modal__whatsapp-order-btn:hover {
+    background: linear-gradient(135deg, #129a38, #1ec44c);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(34, 187, 75, 0.4);
+}
+
+.product-modal__whatsapp-order-btn:hover::after {
+    left: 125%;
+    opacity: 1;
+    transition: all 0.75s ease-in-out;
+}
+
+.product-modal__whatsapp-order-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.product-modal__whatsapp-order-btn:hover svg {
+    transform: scale(1.15) rotate(8deg);
+}
+
+/* ---------- Desktop Layout Heights ---------- */
+@media (min-width: 721px) {
+    .product-modal {
+        height: 600px;
+        max-height: 90vh;
+        overflow: hidden;
+    }
+    .product-modal__media-container {
+        height: 100%;
+        overflow: hidden;
+    }
+    .product-modal__media {
+        min-height: 0;
+        flex: 1;
+        padding: 20px;
+    }
+    .product-modal__svg {
+        height: 100%;
+        width: auto;
+        aspect-ratio: 1 / 1;
+        max-height: 100%;
+        max-width: 100%;
+    }
+    .product-modal__body {
+        height: 100%;
+        overflow-y: auto;
+    }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
     .product-modal {
         grid-template-columns: 1fr;
         max-height: 92vh;
+        overflow-y: auto;
     }
 
     .product-modal__media-container {

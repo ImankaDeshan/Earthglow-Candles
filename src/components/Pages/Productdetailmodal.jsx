@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
 import fragrances from '../data/Fragrances.js'
-import { formatLKR } from '../Utility/Formatcurrency.js'
+import siteInfo from '../data/Siteinfo.js'
 import './Productdetailmodal.css'
 
 
@@ -86,6 +87,20 @@ function ProductDetailModal({ product, onClose }) {
         }
     }, [product, onClose])
 
+    const handleWhatsAppOrder = () => {
+        const sizeLabel = GLASS_SIZES.find(s => s.id === glassSize)?.label || glassSize
+        const message = `Hi EarthGlow, I'd like to inquire about/order this candle:
+- Product: ${product.name}${product.itemCode ? ` (Code: ${product.itemCode})` : ''}
+- Fragrance: ${fragrance}
+- Color: ${color}
+- Size: ${sizeLabel}
+- Wax Type: ${waxType}
+- Quantity: ${quantity}`
+        
+        const url = `${siteInfo.whatsappLink}?text=${encodeURIComponent(message)}`
+        window.open(url, '_blank')
+    }
+
     if (!product) return null
 
     const { name, description, itemCode, price, jar, tag, burningTime } = product
@@ -147,7 +162,6 @@ function ProductDetailModal({ product, onClose }) {
                 <div className="product-modal__body">
                     <h2 className="product-modal__name">{name}</h2>
                     <p className="product-modal__item-code">Item Code: {itemCode}</p>
-                    <p className="product-modal__price">{formatLKR(price)}</p>
                     {burningTime && (
                         <p className="product-modal__burning-time" style={{ fontSize: '13px', color: 'var(--ink-soft)', marginBottom: '14px', fontFamily: 'var(--font-body)', fontWeight: '500' }}>
                             Burning Time: {burningTime} h
@@ -188,6 +202,9 @@ function ProductDetailModal({ product, onClose }) {
                                 />
                             ))}
                         </div>
+                        <p className="product-modal__color-warning">
+                            The colors can be little bit different than this colors because Our products is 100% hand poured Products
+                        </p>
                     </div>
 
                     {availableSizes.length > 0 && (
@@ -242,8 +259,9 @@ function ProductDetailModal({ product, onClose }) {
                                 +
                             </button>
                         </div>
-                        <button type="button" className="product-modal__add-btn">
-                            Add to Cart · {formatLKR(price * quantity)}
+                        <button type="button" className="product-modal__add-btn product-modal__whatsapp-order-btn" onClick={handleWhatsAppOrder}>
+                            <FaWhatsapp size={16} style={{ marginRight: '6px' }} />
+                            Inquire via WhatsApp
                         </button>
                     </div>
                 </div>

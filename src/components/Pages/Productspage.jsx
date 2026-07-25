@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import ProductCard from "./productcard.jsx";
 import { useProductModal } from "../Utility/Useproductmodal.js";
 import ProductDetailModal from "./Productdetailmodal.jsx";
@@ -8,9 +9,19 @@ import "./Productspage.css";
 import { getProducts } from "../../services/productService.js";
 
 function ProductsPage({ onBack }) {
+    const location = useLocation();
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const { selectedProduct, openProduct, closeProduct } = useProductModal();
+
+    // Auto-open selected product when navigating from home page preview
+    useEffect(() => {
+        if (location.state?.selectedProduct) {
+            openProduct(location.state.selectedProduct);
+            // Clear navigation state so that page refresh doesn't reopen it
+            window.history.replaceState({}, document.title);
+        }
+    }, [location.state, openProduct]);
 
     // Pagination State
     const [currentPage, setCurrentPage] = useState(1);

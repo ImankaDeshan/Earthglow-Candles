@@ -80,3 +80,10 @@
         font-size: 26px;
     }
 }
+
+/* Spinner Keyframes */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

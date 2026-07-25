@@ -1,9 +1,36 @@
-import products from '../../data/Products.js'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import ProductCard from '../productcard.jsx'
 import ScrollReveal from '../../elements/ScrollReveal.jsx'
+import { getProducts } from '../../../services/productService.js'
 import './Productspreview.css'
 
 function ProductsPreview({ onViewAll }) {
+    const [products, setProducts] = useState([])
+    const [loading, setLoading] = useState(true)
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        async function fetchProducts() {
+            setLoading(true)
+            try {
+                const data = await getProducts()
+                setProducts(data)
+            } catch (error) {
+                console.error("Firebase Error:", error)
+            } finally {
+                setLoading(false)
+            }
+        }
+        fetchProducts()
+    }, [])
+
+    const handleSelect = (product) => {
+        navigate('/products', { state: { selectedProduct: product } })
+    }
+
+    const featuredProducts = products.filter((product) => product.featured)
+
     return (
         <section className="products-preview">
             <ScrollReveal className="products-preview__header" variant="fade-up">
@@ -13,22 +40,27 @@ function ProductsPreview({ onViewAll }) {
                 </div>
                 <button type="button" className="products-preview__cta" onClick={onViewAll}>
                     View All Products
-                    {/* <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 4l6 8-6 8" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                        <path d="M13 4l6 8-6 8" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg> */}
                 </button>
             </ScrollReveal>
 
-            <div className="products-preview__grid">
-                {products
-                    .filter((product) => product.featured)
-                    .map((product, index) => (
+            {loading ? (
+                <div className="products-preview__loader" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '200px', gap: '16px' }}>
+                    <div className="products-preview__spinner" style={{ width: '40px', height: '40px', border: '3px solid var(--bg-plaster-speck, #e6e0d5)', borderTopColor: 'var(--accent-amber, #e0902f)', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
+                    <span style={{ fontFamily: 'var(--font-body)', color: 'var(--ink-soft)' }}>Loading our collection...</span>
+                </div>
+            ) : featuredProducts.length === 0 ? (
+                <div className="products-preview__empty" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '200px', gap: '8px' }}>
+                    <p style={{ fontFamily: 'var(--font-body)', color: 'var(--ink-soft)' }}>No featured candles found.</p>
+                </div>
+            ) : (
+                <div className="products-preview__grid">
+                    {featuredProducts.map((product, index) => (
                         <ScrollReveal key={product.id} variant="fade-up" delay={`${index * 100}ms`}>
-                            <ProductCard product={product} />
+                            <ProductCard product={product} onSelect={handleSelect} />
                         </ScrollReveal>
                     ))}
-            </div>
+                </div>
+            )}
         </section>
     )
 }

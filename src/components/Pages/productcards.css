@@ -84,32 +84,88 @@
 .product-card__footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
     margin-top: auto;
-}
-
-.product-card__price {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 14.5px;
-    color: var(--brand-brown);
+    width: 100%;
 }
 
 .product-card__btn {
+    flex: 1;
     background: var(--accent-amber);
     color: #fff;
     border: none;
     font-family: var(--font-body);
     font-weight: 600;
     font-size: 11px;
-    padding: 6px 12px;
+    padding: 8px 10px;
     border-radius: 14px;
     white-space: nowrap;
     cursor: pointer;
     transition: background 0.2s ease;
+    text-align: center;
 }
 
 .product-card__btn:hover {
     background: var(--accent-amber-dark);
+}
+
+.product-card__whatsapp-btn {
+    flex: 1;
+    background: linear-gradient(135deg, #15a840, #22bb4b);
+    color: #fff;
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(34, 187, 75, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card__whatsapp-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: 0.75s;
+    opacity: 0;
+}
+
+.product-card__whatsapp-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(34, 187, 75, 0.3);
+    background: linear-gradient(135deg, #129a38, #1ec44c);
+}
+
+.product-card__whatsapp-btn:hover::after {
+    left: 125%;
+    opacity: 1;
+    transition: all 0.75s ease-in-out;
+}
+
+.product-card__whatsapp-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.product-card__whatsapp-btn:hover svg {
+    transform: scale(1.15) rotate(8deg);
 }
