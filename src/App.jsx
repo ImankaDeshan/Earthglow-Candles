@@ -13,6 +13,7 @@ import FaqPage from './components/Pages/Faqpage.jsx'
 import AdminLayout from './components/admin/Adminlayout.jsx'
 import Dashboard from './components/admin/pages/Dashboard.jsx'
 import AdminProductsPage from './components/admin/pages/Products.jsx'
+import AdminFragrancesPage from './components/admin/pages/Fragrances.jsx'
 import AuthModal from './components/elements/AuthModal.jsx'
 
 import { Routes, Route, useNavigate, useLocation, Outlet } from 'react-router-dom'
@@ -95,6 +96,7 @@ function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="catalog/products" element={<AdminProductsPage />} />
+          <Route path="catalog/fragrances" element={<AdminFragrancesPage />} />
         </Route>
       </Routes>
     </div>

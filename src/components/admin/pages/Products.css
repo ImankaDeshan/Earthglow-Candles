@@ -2,6 +2,7 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+    font-family: 'Poppins', sans-serif;
 }
 
 /* ---------- toolbar filters ---------- */
@@ -394,8 +395,15 @@
 }
 
 @keyframes modal-fade-in {
-    from { opacity: 0; transform: scale(0.96) translateY(10px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .admin-modal__header {
@@ -449,9 +457,11 @@
 .admin-modal__scrollable::-webkit-scrollbar {
     width: 6px;
 }
+
 .admin-modal__scrollable::-webkit-scrollbar-track {
     background: var(--admin-surface);
 }
+
 .admin-modal__scrollable::-webkit-scrollbar-thumb {
     background: var(--admin-border);
     border-radius: 3px;

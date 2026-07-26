@@ -42,14 +42,14 @@
 .fragrances-page__title {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 20px;
+    font-size: 40px;
     color: var(--ink);
     margin: 0 0 14px;
 }
 
 .fragrances-page__subtitle {
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.7;
     color: var(--ink-soft);
     margin: 0;
@@ -59,6 +59,37 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 22px;
+}
+
+.fragrances-page__loading,
+.fragrances-page__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(44, 32, 21, 0.04);
+}
+
+.fragrances-page__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--bg-plaster-speck);
+    border-top-color: var(--accent-amber);
+    border-radius: 50%;
+    margin-bottom: 16px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 900px) {

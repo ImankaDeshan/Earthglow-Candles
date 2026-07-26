@@ -1,0 +1,250 @@
+.fragrance-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fragrance-form {
+  background: var(--admin-surface-raised);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--admin-shadow-lg);
+}
+
+.fragrance-form__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.fragrance-form__header h2 {
+  font-family: var(--admin-font-display);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--admin-text);
+  margin: 0;
+}
+
+.fragrance-form__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fragrance-form__close:hover {
+  color: var(--admin-accent);
+  border-color: var(--admin-accent);
+}
+
+.fragrance-form__body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.fragrance-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.fragrance-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fragrance-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.fragrance-form__field > span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+
+.fragrance-form__field input[type='text'],
+.fragrance-form__field textarea,
+.fragrance-form__field select {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--admin-text);
+  font-family: var(--admin-font-body);
+  font-size: 13.5px;
+  outline: none;
+  resize: vertical;
+}
+
+.fragrance-form__field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8ac9b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.fragrance-form__field input:focus,
+.fragrance-form__field textarea:focus,
+.fragrance-form__field select:focus {
+  border-color: var(--admin-accent);
+}
+
+/* featured radio group */
+.fragrance-form__radio-group {
+  display: flex;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.fragrance-form__radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--admin-text-soft);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.fragrance-form__radio input {
+  accent-color: var(--admin-accent);
+  width: 15px;
+  height: 15px;
+}
+
+/* image upload */
+.fragrance-form__upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fragrance-form__preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--admin-border);
+  flex-shrink: 0;
+}
+
+.fragrance-form__preview--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--admin-surface);
+  color: var(--admin-text-muted);
+}
+
+.fragrance-form__upload-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fragrance-form__upload-controls input[type='file'] {
+  display: none;
+}
+
+.fragrance-form__upload-btn {
+  align-self: flex-start;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 16px;
+}
+
+.fragrance-form__upload-btn:hover {
+  background: var(--admin-accent);
+  color: #14100c;
+}
+
+.fragrance-form__upload-hint {
+  font-size: 11px;
+  color: var(--admin-text-muted);
+}
+
+/* footer */
+.fragrance-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.fragrance-form__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.fragrance-form__btn--ghost {
+  background: none;
+  border-color: var(--admin-border);
+  color: var(--admin-text-soft);
+}
+
+.fragrance-form__btn--ghost:hover {
+  border-color: var(--admin-text-muted);
+  color: var(--admin-text);
+}
+
+.fragrance-form__btn--primary {
+  background: var(--admin-accent);
+  color: #14100c;
+}
+
+.fragrance-form__btn--primary:hover {
+  background: var(--admin-accent-dark);
+}
+
+.fragrance-form__btn--primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.fragrance-form__spin {
+  animation: fragrance-form-spin 0.7s linear infinite;
+}
+
+@keyframes fragrance-form-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  .fragrance-form__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -21,6 +21,7 @@ import WhiteRoseImg from '../../assets/Fragrance/WhiteRose.jpg'
 const fragrances = [
     {
         id: 'cinnamon',
+        code:'EGFG-001',
         name: 'Cinnamon',
         description: 'Warm, spiced bark notes that fill a room with cozy comfort.',
         family: 'Spicy · Woody',
@@ -34,6 +35,7 @@ const fragrances = [
     {
         id: 'jasmine',
         name: 'Jasmine',
+        code:'EGFG-002',
         description: 'Delicate white florals with a soft, sweet evening glow.',
         image: JasmineImg,
         icon: 'jasmine',
@@ -46,6 +48,7 @@ const fragrances = [
     {
         id: 'sandalwood',
         name: 'Sandalwood',
+        code:'EGFG-003',
         description: 'Creamy, woody warmth with a smooth, grounding base.',
         image: SandalwoodImg,
         icon: 'sandalwood',
@@ -58,6 +61,7 @@ const fragrances = [
     {
         id: 'white-rose',
         name: 'White Rose',
+        code:'EGFG-004',
         description: 'Light, powdery petals with a clean, romantic finish.',
         image: WhiteRoseImg,
         icon: 'white-rose',
@@ -70,6 +74,7 @@ const fragrances = [
     {
         id: 'red-rose',
         name: 'Red Rose',
+        code:'EGFG-005',
         description: 'Rich, velvety bloom with a deep, classic rose heart.',
         image: RedRoseImg,
         icon: 'red-rose',
@@ -82,6 +87,7 @@ const fragrances = [
     {
         id: 'coffee',
         name: 'Coffee',
+        code:'EGFG-006',
         description: 'Toasted, roasted beans with a bold, energizing edge.',
         image: CoffeeImg,
         icon: 'coffee',
@@ -94,6 +100,7 @@ const fragrances = [
     {
         id: 'gardenia',
         name: 'Gardenia',
+        code:'EGFG-007',
         description: 'Lush, creamy petals with a heady tropical sweetness.',
         image: GardeniaImg,
         icon: 'gardenia',
@@ -106,6 +113,7 @@ const fragrances = [
     {
         id: 'lavender',
         name: 'Lavender',
+        code:'EGFG-008',
         description: 'Soft herbal florals that ease the room into calm.',
         image: LavenderImg,
         icon: 'lavender',

@@ -1,9 +1,27 @@
+import { useEffect, useState } from 'react'
 import { FiChevronsLeft } from 'react-icons/fi'
-import fragrances from '../data/Fragrances.js'
+import { subscribeFragrances } from '../../services/Fragranceservice.js'
 import FragranceDetailCard from './Fragrancedetailcard.jsx'
 import './Fragrancespage.css'
 
 function FragrancesPage({ onBack, onShopCandles }) {
+    const [fragrances, setFragrances] = useState([])
+    const [isLoading, setIsLoading] = useState(true)
+
+    useEffect(() => {
+        const unsubscribe = subscribeFragrances(
+            (data) => {
+                setFragrances(data)
+                setIsLoading(false)
+            },
+            (error) => {
+                console.error('Failed to load fragrances from Firestore:', error)
+                setIsLoading(false)
+            }
+        )
+        return unsubscribe
+    }, [])
+
     return (
         <section className="fragrances-page">
             <div className="fragrances-page__banner">
@@ -21,17 +39,29 @@ function FragrancesPage({ onBack, onShopCandles }) {
                 </p>
             </div>
 
-            <div className="fragrances-page__grid">
-                {fragrances.map((fragrance) => (
-                    <FragranceDetailCard
-                        key={fragrance.id}
-                        fragrance={fragrance}
-                        onShopCandles={onShopCandles}
-                    />
-                ))}
-            </div>
+            {isLoading ? (
+                <div className="fragrances-page__loading">
+                    <div className="fragrances-page__spinner"></div>
+                    <p>Discovering signature scents...</p>
+                </div>
+            ) : fragrances.length === 0 ? (
+                <div className="fragrances-page__empty">
+                    <p>No fragrances available at the moment. Please check back later!</p>
+                </div>
+            ) : (
+                <div className="fragrances-page__grid">
+                    {fragrances.map((fragrance) => (
+                        <FragranceDetailCard
+                            key={fragrance.id}
+                            fragrance={fragrance}
+                            onShopCandles={onShopCandles}
+                        />
+                    ))}
+                </div>
+            )}
         </section>
     )
 }
 
-export default FragrancesPage
+export default FragrancesPage
+

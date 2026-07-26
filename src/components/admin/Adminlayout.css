@@ -5,7 +5,7 @@
     min-height: 100vh;
     background-color: var(--admin-bg);
     color: var(--admin-text);
-    font-family: var(--admin-font-body);
+    font-family: 'Poppins', sans-serif;
 }
 
 .admin-layout__main {

@@ -1,0 +1,64 @@
+.fragrances-page__add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--admin-accent);
+  color: #14100c;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 11px 20px;
+  border-radius: 22px;
+  border: none;
+}
+
+.fragrances-page__add-btn:hover {
+  background: var(--admin-accent-dark);
+}
+
+.fragrances-page__toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.fragrances-page__toolbar > .search-bar {
+  flex: 1;
+  min-width: 240px;
+}
+
+.fragrances-page__filter {
+  background: var(--admin-surface-raised);
+  border: 1px solid var(--admin-border);
+  border-radius: 20px;
+  color: var(--admin-text-soft);
+  font-family: var(--admin-font-body);
+  font-size: 13px;
+  padding: 10px 34px 10px 16px;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8ac9b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  min-width: 170px;
+  flex-shrink: 0;
+}
+
+.fragrances-page__filter:focus {
+  border-color: var(--admin-accent);
+}
+
+.fragrances-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .fragrances-page__toolbar {
+    flex-direction: column;
+  }
+  .fragrances-page__filter {
+    width: 100%;
+  }
+}
