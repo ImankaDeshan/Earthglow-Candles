@@ -109,22 +109,22 @@ function Fragrances() {
   }
 
   return (
-    <div className="fragrances-page">
+    <div className="admin-fragrances-page">
       <PageHeader
         title="Fragrance Catalog"
         subtitle="View, search, and manage your Firestore fragrances."
         action={
-          <button type="button" className="fragrances-page__add-btn" onClick={openAddForm}>
+          <button type="button" className="admin-fragrances-page__add-btn" onClick={openAddForm}>
             <FiPlus size={16} /> Add Fragrance
           </button>
         }
       />
 
-      <div className="fragrances-page__toolbar">
+      <div className="admin-fragrances-page__toolbar">
         <SearchBar value={search} onChange={setSearch} placeholder="Search by name or code…" />
 
         <select
-          className="fragrances-page__filter"
+          className="admin-fragrances-page__filter"
           value={familyFilter}
           onChange={(event) => setFamilyFilter(event.target.value)}
         >
@@ -137,7 +137,7 @@ function Fragrances() {
         </select>
 
         <select
-          className="fragrances-page__filter"
+          className="admin-fragrances-page__filter"
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value)}
         >
@@ -164,7 +164,7 @@ function Fragrances() {
           }
         />
       ) : (
-        <div className="fragrances-page__grid">
+        <div className="admin-fragrances-page__grid">
           {filteredFragrances.map((fragrance) => (
             <FragranceCard
               key={fragrance.id}

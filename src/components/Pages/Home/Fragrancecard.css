@@ -53,3 +53,13 @@
     color: var(--ink-soft);
     margin: 0;
 }
+
+.fragrance-card__media-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-plaster-speck);
+    color: var(--ink-soft);
+}

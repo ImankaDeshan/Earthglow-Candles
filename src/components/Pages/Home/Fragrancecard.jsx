@@ -1,13 +1,20 @@
-
+import { FiDroplet } from 'react-icons/fi'
 import './Fragrancecard.css'
 
 function FragranceCard({ fragrance }) {
-    const { name, description, icon, accent, image } = fragrance
+    const { name, description, image, imageUrl } = fragrance
+    const displayImage = imageUrl || image
 
     return (
         <article className="fragrance-card">
-            <div className="fragrance-card__media" >
-                <img src={image} alt={name} className="fragrance-card__img" />
+            <div className="fragrance-card__media">
+                {displayImage ? (
+                    <img src={displayImage} alt={name} className="fragrance-card__img" />
+                ) : (
+                    <div className="fragrance-card__media-placeholder">
+                        <FiDroplet size={28} />
+                    </div>
+                )}
             </div>
             <div className="fragrance-card__body">
                 <h3 className="fragrance-card__name">{name}</h3>

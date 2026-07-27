@@ -89,6 +89,10 @@
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.admin-product-card__body {
+    padding: 12px;
+}
+
 .admin-product-card:hover {
     transform: translateY(-4px);
     border-color: var(--admin-accent);
@@ -152,13 +156,6 @@
     z-index: 2;
 }
 
-.admin-product-card__body {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 12px;
-}
 
 .admin-product-card__header {
     display: flex;

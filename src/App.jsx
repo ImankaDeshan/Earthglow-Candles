@@ -29,13 +29,13 @@ function ScrollToTop() {
   return null
 }
 
-function Home({ onExploreProducts, onViewAll }) {
+function Home({ onExploreProducts, onViewAll, onExploreMore }) {
   return (
     <>
       <Hero />
       <CategoriesPage onExploreProducts={onExploreProducts} />
       <ProductsPreview onViewAll={onViewAll} />
-      <FragrancePreview />
+      <FragrancePreview onExploreMore={onExploreMore} />
     </>
   )
 }
@@ -68,6 +68,7 @@ function App() {
               <Home
                 onExploreProducts={() => navigate('/products')}
                 onViewAll={() => navigate('/products')}
+                onExploreMore={() => navigate('/fragrances')}
               />
             }
           />

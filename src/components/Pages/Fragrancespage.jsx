@@ -64,4 +64,4 @@ function FragrancesPage({ onBack, onShopCandles }) {
 }
 
 export default FragrancesPage
-
+
